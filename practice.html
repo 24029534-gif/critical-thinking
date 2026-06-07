@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互动练习 | 批判性思维训练</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">批判性思维<span class="logo-en">Critical Thinking</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">首页</a>
+      <a href="unit1.html">思维要素</a>
+      <a href="unit2.html">智识标准</a>
+      <a href="unit3.html">常见谬误</a>
+      <a href="unit4.html">论证基础</a>
+      <a href="cases.html">案例库</a>
+      <a href="practice.html" class="active">互动练习</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><span class="theme-icon-light">☼</span><span class="theme-icon-dark">☾</span></button>
+      <button class="nav-toggle" id="navToggle">≡</button>
+    </div>
+  </div>
+</header>
+
+<section class="unit-hero">
+  <div class="container">
+    <div class="unit-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">首页</a> <span>/</span> <span>互动练习</span>
+      </div>
+      <h1>互动练习</h1>
+      <div class="unit-en">Interactive Practice · 20 道题测一测</div>
+      <p>20 道精选判断题，覆盖 30 个核心知识点。每题做完即给解析，帮你把"看懂"变成"会用"。完成后获得你的"批判性思维等级"。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- 进度仪表盘 -->
+    <div class="progress-dashboard">
+      <h3 style="margin-bottom:20px; font-size:18px; font-weight:700;">📊 你的学习数据</h3>
+      <div class="progress-stats" id="progressStats">
+        <div class="progress-stat">
+          <div class="progress-stat-num">0</div>
+          <div class="progress-stat-label">完成测验</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat-num ok">0</div>
+          <div class="progress-stat-label">累计答对</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat-num accent">0%</div>
+          <div class="progress-stat-label">正确率</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测验区 -->
+    <div class="quiz-container" id="quizContainer">
+      <!-- 由 JS 注入 -->
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:0; border:0;">
+      <span>© 2026 批判性思维训练 · 教学使用 · CC BY-SA 4.0</span>
+    </div>
+  </div>
+</footer>
+
+<script>window.CT_QUIZ_DATA = [
+  {
+    "context": "长辈在家族群里转了一篇文章：<br><em>\"震惊！99% 的人都还不知道，吃这两种水果会致癌！为了你家人的健康，请速转！\"</em>",
+    "question": "这篇文章最明显的逻辑问题是什么？",
+    "options": [
+      "Bandwagon（诉诸大众）",
+      "Authority Bias（诉诸权威）",
+      "Straw Man（稻草人）",
+      "Red Herring（红鲱鱼）"
+    ],
+    "correct": 0,
+    "explanation": "典型的'诉诸大众'（Bandwagon）。'99% 的人都不知道'是个未经核实的数字断言（什么调查？什么样本？什么时间？）——把'大家都不信'伪装成'是真的'。拆招：任何'X% 的人 Y'这种说法，先问数据来源、口径、时间，再决定信不信。"
+  },
+  {
+    "context": "用户 A：'我认为网站应该增加夜间模式，方便熬夜的用户。'<br>用户 B：'所以你是想让所有人都熬夜不睡觉？这太不健康了！'",
+    "question": "B 的反驳犯了什么谬误？",
+    "options": [
+      "Ad Hominem（人身攻击）",
+      "Tu Quoque（你也这样）",
+      "Straw Man（稻草人）",
+      "Bandwagon（诉诸大众）"
+    ],
+    "correct": 2,
+    "explanation": "B 把 A 的'增加夜间模式（方便熬夜的用户）'偷换成了'让所有人熬夜不睡觉'——一个温和的产品建议被替换成一个极端的'强制所有人熬夜'主张。这是典型的稻草人谬误：A 只说了一个面向夜猫子的 UI 功能，B 反驳的却是一个 A 从未主张的极端立场。"
+  },
+  {
+    "context": "妈妈：'整天就知道打游戏！'<br>你：'你天天刷抖音，凭什么说我！'",
+    "question": "你的回应犯了什么谬误？",
+    "options": [
+      "Ad Hominem（人身攻击妈妈）",
+      "Tu Quoque（你也这样）",
+      "Straw Man（稻草人）",
+      "No fallacy, you are right（无谬误）"
+    ],
+    "correct": 1,
+    "explanation": "Tu Quoque（你也这样）：你用'妈妈也刷抖音'来反驳'我不该打游戏'，但这两件事在论证层面无关——'打游戏浪费时间'这个结论是不是真，跟'妈妈是否也刷抖音'无关。"
+  },
+  {
+    "context": "我们不应该现在买房。因为我的经济学教授明确说过：\"中国的房价永远不会跌，这是经济学铁律。\" 所以还是等以后再说吧。",
+    "question": "这个论证最大的问题是什么？",
+    "options": [
+      "Ad Hominem（人身攻击）",
+      "Authority Bias（诉诸权威）",
+      "Bandwagon（诉诸大众）",
+      "Slippery Slope（滑坡谬误）"
+    ],
+    "correct": 1,
+    "explanation": "把'教授说的'当成最终判断标准，忽略论证本身——这是诉诸权威。教授的判断是否正确，要看他的依据（数据、模型、案例）。即使他讲得再有自信，也可能是错的（事实上过去 30 年就有多个\"铁律\"被打破）。注意：这个论证除了诉诸权威，<strong>还有内部逻辑问题</strong>——既然教授说房价永远不跌，结论应该是\"赶紧买\"而不是\"等以后\"。一个论证可以同时有多个问题。"
+  },
+  {
+    "context": "某大 V：'我采访了 3 个海归，他们都说后悔了！留学就是个大坑！'",
+    "question": "这个论证最核心的问题是什么？",
+    "options": [
+      "Straw Man（稻草人）",
+      "Cherry Picking（樱桃采摘）",
+      "Tu Quoque（你也这样）",
+      "Slippery Slope（滑坡谬误）"
+    ],
+    "correct": 1,
+    "explanation": "Cherry Picking（樱桃采摘）：只挑支持自己观点的样本，忽略或隐藏反对的样本。3 个 vs 整个海归群体，样本根本不对称。即使 3 个都这么说，也不能代表整体——'巧合 / 偏见 / 选择偏差'都能解释。"
+  },
+  {
+    "context": "某广告：'这款面膜全网销量第一！你的姐妹们都在用！今天不下单就 out 了！'",
+    "question": "这段广告最核心的逻辑问题是什么？",
+    "options": [
+      "Bandwagon（诉诸大众）",
+      "Ad Hominem（人身攻击）",
+      "Authority Bias（诉诸权威）",
+      "No fallacy, sales is fact（销量是事实）"
+    ],
+    "correct": 0,
+    "explanation": "Bandwagon（诉诸大众）的典型形态。'销量第一''姐妹都在用''不下单 out 了'——三句话都在说同一件事：'大家都在买所以你也该买'。注意：'销量第一'可能是事实（也许），但事实 ≠ 你应该买。'大家买 X'推不出'X 适合你'。拆招：看到'X 第一''Y% 的人选 Z'，问自己——'大家买 = 我该买'这个跳跃合理吗？"
+  },
+  {
+    "context": "Angela 早上拉肚子。<br>室友 A 说：'肯定是宿舍卫生差！'<br>事实上 Angela 昨天吃了校外的烤串。",
+    "question": "室友 A 的判断犯了什么错误？",
+    "options": [
+      "Straw Man（稻草人）",
+      "Tu Quoque（你也这样）",
+      "False Cause（错误归因）",
+      "Bandwagon（诉诸大众）"
+    ],
+    "correct": 2,
+    "explanation": "False Cause（错误归因）：Angela 拉肚子和宿舍卫生同时存在 ≠ 宿舍卫生导致拉肚子。拉肚子可能有很多原因（食物、压力、病毒、空调、过敏）。直接归咎'最近/最显眼'的原因是常见认知捷径。"
+  },
+  {
+    "context": "亲戚：'你现在干啥工作？'<br>你：'我在做自由撰稿。'<br>亲戚：'哦，那就是没工作啊？'",
+    "question": "亲戚的'翻译'暴露了什么？",
+    "options": [
+      "Logic poor（逻辑差）",
+      "False Dilemma（虚假两难）",
+      "Ad Hominem（人身攻击）",
+      "Bandwagon（诉诸大众）"
+    ],
+    "correct": 1,
+    "explanation": "False Dilemma（虚假两难）：亲戚心里只有两个选项——'有工作'或'没工作'。'自由撰稿'不被认可为'有工作'，于是被强行塞进'没工作'。但实际上，'自由撰稿''灵活就业''创业''兼职'都是'有工作'的多种形态——他漏掉了所有'第三种可能'。拆招：听到'要么 X 要么 Y'，先问'是不是只有这两个选项？有没有第三种？'"
+  },
+  {
+    "context": "调查：'87% 的大学生感到焦虑。'<br>某科普文结论：'所以你也很焦虑。'",
+    "question": "这个从'87%'到'你'的跳跃，问题在哪？",
+    "options": [
+      "Number wrong（数字错）",
+      "Group to individual jump（个体跳跃）",
+      "Straw Man（稻草人）",
+      "Ad Hominem（人身攻击）"
+    ],
+    "correct": 1,
+    "explanation": "Inferences（推论）：群体概率不能直接套到个人。87% 是群体统计，落到每个人头上，每个人要么焦虑、要么不焦虑——你可能在 13% 那边。同时 87% 的口径（什么学校、什么样本、什么焦虑定义）也需要核实。"
+  },
+  {
+    "context": "微博评论：'大家都气疯了！不骂 X 的人没良心！'",
+    "question": "这种话术的核心机制是什么？",
+    "options": [
+      "Bandwagon（大家都 X → 你也该 X）",
+      "Appeal to Popular Passion（调动情绪 + 制造道德压力）",
+      "Straw Man（稻草人）",
+      "Tu Quoque（你也这样）"
+    ],
+    "correct": 1,
+    "explanation": "Appeal to Popular Passion：通过'大家都气疯了''不骂就是没良心'调动情绪 + 制造道德压力，逼迫你在'骂'和'没良心'之间二选一——没有给你冷静评估的空间。跟普通'诉诸大众'不同，它通过情绪而非数字影响判断。"
+  },
+  {
+    "context": "某省电视台报道：'我台记者采访了 5 位市民，他们都反对这项政策。'",
+    "question": "这个报道最需要警惕什么？",
+    "options": [
+      "Ad Hominem（人身攻击）",
+      "Cherry Picking + 样本过小（5 个市民推及整个城市）",
+      "Bandwagon（诉诸大众）",
+      "False Dilemma（虚假两难）"
+    ],
+    "correct": 1,
+    "explanation": "两层问题：1) Cherry Picking——只挑了 5 个反对的，可能有 1000 个支持的没采访；2) Hasty Generalization——5 个市民推及整个城市（数百万人口）。即使 5 个都反对，样本也完全不具备代表性。"
+  },
+  {
+    "context": "辩论中：A 说'我们应该限制某类短视频'。<br>B 回应：'所以你想把所有短视频都禁了？让中国人都没娱乐？'",
+    "question": "B 犯了什么谬误？",
+    "options": [
+      "Straw Man（稻草人）",
+      "Tu Quoque（你也这样）",
+      "Ad Hominem（人身攻击）",
+      "Slippery Slope（滑坡谬误）"
+    ],
+    "correct": 0,
+    "explanation": "B 把 A 的'限制某类'偷换成了'把所有都禁了'——这是更极端的版本。A 没说要禁所有，所以 B 反驳的不是 A 的观点，是 B 自己捏造的稻草人。问自己：'A 真说过把所有都禁吗？' 没说过？那就是稻草人。"
+  },
+  {
+    "context": "同学说：'我不信任张教授的话。'<br>你回：'你凭什么不信任？你有什么资格？'",
+    "question": "你的回应犯了什么谬误？",
+    "options": [
+      "No fallacy, rebuttal valid（反驳合理）",
+      "Ad Hominem（攻击对方的'资格'，而不是反驳他的观点）",
+      "Tu Quoque（你也这样）",
+      "Straw Man（稻草人）"
+    ],
+    "correct": 1,
+    "explanation": "Ad Hominem：你没有反驳'为什么不信任'这件事本身，而是攻击说话人的'资格'。但对方有没有资格，跟他'为什么不信任'这个观点对不对，是两件事。即使是普通人，只要他说的有道理，也值得听。"
+  },
+  {
+    "context": "语文阅读理解题：'作者想表达什么？'<br>标准答案：'歌颂了主人公的奉献精神。'<br>学生答：'我觉得作者其实是在反思这种精神带来的代价。'",
+    "question": "学生和标准答案的差异，提示了什么批判性思维概念？",
+    "options": [
+      "Student is wrong, standard answer right（标准答案）",
+      "Point of View（视角）",
+      "Authority Bias（诉诸权威）",
+      "Bandwagon（诉诸大众）"
+    ],
+    "correct": 1,
+    "explanation": "Point of View：'作者想表达什么'涉及多个视角——作者本人、出题人、教材编辑、读者。学生答和标准答案不同，不代表学生错；可能只是不同视角的解读。批判性思维不是不尊重标准答案，而是承认'标准答案'本身是一种视角，不是绝对真理。"
+  },
+  {
+    "context": "新闻：'研究表明每天喝 2 杯咖啡的人平均寿命更长。'",
+    "question": "看到这条新闻，最先应该问的 3 个问题是什么？",
+    "options": [
+      "Coffee brand / cup size / target users（无关细节）",
+      "What study / sample / correlation vs causation（关键问题）",
+      "Publisher / reporter / article length（表面信息）",
+      "Likes / comments / reads（流量数据）"
+    ],
+    "correct": 1,
+    "explanation": "读数据新闻的标准动作：1) 什么研究——是流行病学观察还是随机对照实验？2) 什么样本——是 100 人还是 100 万人？是哪个国家、哪个年代？3) 相关性还是因果性——'喝咖啡的人寿命长'可能只是相关（喝咖啡的人往往经济条件好、医疗条件好），不是因果。Information 的可信度是评估一切论证的基础。"
+  },
+  {
+    "context": "广告：'你的孩子要么考 985，要么进工厂！我们的课程让你稳进 985！'",
+    "question": "这个广告的逻辑问题是什么？",
+    "options": [
+      "False Dilemma（虚假两难）",
+      "Bandwagon（诉诸大众）",
+      "Straw Man（稻草人）",
+      "Ad Hominem（人身攻击）"
+    ],
+    "correct": 0,
+    "explanation": "False Dilemma：人生路径不只 2 条——职业教育、出国、创业、自由职业、专科特色专业……把复杂选择压成'不是 A 就是 B'是营销话术最爱用的招。警惕：凡是'只有两条路'的，几乎都漏掉了第三条。"
+  },
+  {
+    "context": "公司面试官：'你最大的缺点是什么？'<br>你：'我太努力了，所以有时候太累。'",
+    "question": "你的回答哪里有问题？",
+    "options": [
+      "No weakness, the problem is me（无缺点）",
+      "Relevance（相关）",
+      "Straw Man（稻草人）",
+      "No logic problem（无逻辑问题）"
+    ],
+    "correct": 1,
+    "explanation": "Relevance（相关）：面试官想知道的是'真实的、会影响工作的缺点'。你答的是'夸自己'，跟问题不相关。更好的回答：'我有时过分追求细节，导致整体进度拖慢——我现在学到的是先定 80 分的初稿，再回头补细节。'"
+  },
+  {
+    "context": "老师让你写论文。你写了 5 万字，但只引用了 3 个来源，且都是 2010 年以前的英文文献。",
+    "question": "这篇论文最严重的智识标准问题是什么？",
+    "options": [
+      "Length（长度）",
+      "Accuracy 和 Significance（数据准确性和重要性）",
+      "Spelling（拼写）",
+      "No serious problem（无严重问题）"
+    ],
+    "correct": 1,
+    "explanation": "Intellectual Standards（智识标准）中的 Accuracy（准确）和 Significance（重要性）问题：1) 5 万字用 3 个来源——信息密度太低，可能是同义反复；2) 全部 2010 年前——10 年前的文献可能已被新研究推翻。学术写作的两个底线：来源多元、来源新。"
+  },
+  {
+    "context": "你正在写一个关于'大学生就业难'的论证：<br>前提 1：去年应届毕业生有 1100 万<br>前提 2：今年经济增速放缓<br>结论：所以大学生就业会更难",
+    "question": "这个论证最强的一个反驳点是什么？",
+    "options": [
+      "Equivocation（偷换概念）：论证中'就业更难'定义模糊",
+      "Oversimplification（过度简化）：论证忽略了退休人数、新兴行业需求、考研升学比例等其他重要因素，结论过于简单",
+      "Hasty Generalization（草率概括）：论证用去年的毕业生数据来推断今年的就业情况",
+      "Circular reasoning（循环论证）：论证的结论与前提其实是同一个意思"
+    ],
+    "correct": 1,
+    "explanation": "Oversimplification（过度简化）：就业'难不难'受非常多因素影响——供给端有毕业生人数、退休人数、考研升学比例、出国比例；需求端有各行业岗位增减、经济结构转型、政策影响等。这个论证只抓了'毕业生多了' + '经济放缓'两个变量，**忽略了其他更重要的变量**，于是得出一个过于简单的'会更难'结论。拆招：看到一个预测，问'它考虑了哪些变量？哪些被忽略了？'——通常被忽略的才是关键。"
+  },
+  {
+    "context": "你看到一条微博：'某教授说：当代大学生 90% 都在'躺平'。'",
+    "question": "看到这条微博，第一反应应该是什么？",
+    "options": [
+      "Just trust, it's the professor（直接相信）",
+      "Questioning（质疑）",
+      "Share with classmates to discuss（转发讨论）",
+      "Don't care, unrelated to me（不关心）"
+    ],
+    "correct": 1,
+    "explanation": "Question（问题）+ Information（信息）+ Concepts（概念）三个思维要素都用上：1) Question：'90% 躺平'这个数据是怎么来的？2) Information：什么调查、什么样本、什么时间？3) Concepts：'躺平'是什么意思？是不工作还是不加班？定义不同结论完全不同。直接相信或直接转发都放弃了批判性思维。"
+  },
+  {
+    "context": "某品牌广告：'我们的矿泉水富含珍稀矿物，水源地海拔 5000 米，零污染。让你每天 2 元喝到顶级品质。'",
+    "question": "这段广告的'Purpose'（目的）最准确的判断是？",
+    "options": [
+      "Educate（科普）",
+      "Describe objectively（客观介绍）",
+      "Persuade to buy（说服购买）",
+      "Compare to others（对比）"
+    ],
+    "correct": 2,
+    "explanation": "Purpose（目的）：广告的本质目的是<strong>说服购买</strong>，其他都是包装手段。看到任何商业内容，第一动作是问：作者想让我做什么？'科学介绍'是假象；'说服购买'才是真目的。明白这一点，你就不会把广告里的数据当作客观事实。"
+  },
+  {
+    "context": "导师给你一份反馈：'这篇论文的问题在于'X'与'Y'的张力没处理好，导致 Z 模糊。'",
+    "question": "要回应这份反馈，你最需要先问自己的问题是什么？",
+    "options": [
+      "导师为什么批评我？",
+      "导师说的'X'和'Y'具体指什么？",
+      "怎么让导师改变看法？",
+      "我能不能不修改就交？"
+    ],
+    "correct": 1,
+    "explanation": "Question（问题）：回应反馈的第一步，是<strong>复述清楚对方在问什么 / 说什么</strong>。'X 与 Y'是哪两个概念？'张力'具体指什么？'模糊'在哪一段？——这些没问清就去改，往往改的不是对方指的那个问题。批判性思维的第一动作：把对方的问题变成自己能复述的具体问题。"
+  },
+  {
+    "context": "某个研究得出结论：'玩电子游戏的学生平均成绩比不玩的高 15%。'<br>因此建议：'学生应该多玩游戏以提高成绩。'",
+    "question": "这个论证最关键的'隐含假设'是什么？",
+    "options": [
+      "Games make you smarter（聪明假设）",
+      "Correlation = causation（相关=因果）",
+      "All games are good games（好游戏假设）",
+      "Everyone likes games（喜好假设）"
+    ],
+    "correct": 1,
+    "explanation": "Assumptions（假设）：论证里没明说、但必须为真的前提。'成绩好是因为玩游戏'是一个巨大的未证明跳跃——也可能是：成绩好的学生才有时间玩游戏 / 玩游戏的样本本身就更优秀 / 玩游戏只是相关而非因果。找出隐含假设，是辨别论证质量的关键动作。"
+  },
+  {
+    "context": "某平台推出'学习氛围房'功能：摄像头对着你学习，每 30 秒截图一次，发送给好友监督。",
+    "question": "评估这个功能'Implications（长期后果）'，最该担心的是什么？",
+    "options": [
+      "截图很丑怎么办",
+      "监督学习 = 焦虑学习，长期可能让人厌恶学习本身；学习变成表演而非内化",
+      "好友会拒绝监督",
+      "30 秒间隔太短"
+    ],
+    "correct": 1,
+    "explanation": "Implications（后果）：好的思考不止看当下，<strong>看长期、看对人和系统的影响</strong>。'监督学习'的隐性后果是：1) 学习被外部动机（不被嘲笑）驱动，丧失内部动机（好奇心）；2) 焦虑感升高而非降低；3) 镜头前 8 小时表演 = 真正不学 16 小时。<strong>拆招：</strong>对任何'进步工具'问：如果所有人都用它，10 年后社会和个人会变好还是变差？"
+  },
+  {
+    "context": "辩论赛辩题：'大学应禁止学生外卖进宿舍。'反方胜出后，正方说：'反方都是没住过宿舍的人，根本不懂我们的痛。'",
+    "question": "对正方这句话最准确的诊断是？",
+    "options": [
+      "Ad Hominem（人身攻击）",
+      "Point of View（视角）",
+      "Tu Quoque（你也这样）",
+      "Bandwagon（诉诸大众）"
+    ],
+    "correct": 0,
+    "explanation": "Ad Hominem（人身攻击）：反方已经把辩论赢了，正方没有反驳反方的论证本身，而是攻击反方的<strong>身份</strong>——'没住过宿舍''不懂我们的痛'。这是教科书式的人身攻击：用一个群体的特征（没住过宿舍）来否定他们的论证。注意：'视角不同'确实是事实（住过和没住过确实理解不同），但正方的句式是<strong>用身份来否定论证</strong>，不是用'视角不同需要更多信息'。拆招：对方说'你不懂'/'你不是 X 类人'/'你没经历过'——这往往是在用身份回避实质问题。"
+  },
+  {
+    "context": "媒体报道：'某项研究显示：某药物对 73.6% 的患者有效。'",
+    "question": "作为批判读者，你最该追问的'Precision（精确）'问题是？",
+    "options": [
+      "73.6% calculation, sample, definition, duration（追问细节）",
+      "Too precise to trust（太精确）",
+      "Are the 26.4% dead?（抬杠）",
+      "Round to 70%（四舍五入）"
+    ],
+    "correct": 0,
+    "explanation": "Precision（精确）：73.6% 看起来精确，<strong>但精确 ≠ 准确</strong>。可能精确在错误的维度：1) 样本多少？100 人还是 10 万人？2) '有效'怎么定义？症状减轻 50% 还是完全消失？3) 持续 1 周还是 1 年？4) 跟对照组比呢？读数据新闻的标准动作：把模糊定义翻成具体，看结论还成不成立。"
+  },
+  {
+    "context": "室友说：'我不喜欢这门课，所以这门课不好。'",
+    "question": "这句话的'Depth（深度）'问题最准确的诊断是？",
+    "options": [
+      "He really doesn't like, so conclusion OK（他不喜欢）",
+      "Personal feeling vs quality assessment（感受≠评估）",
+      "He should specify what's bad（说具体）",
+      "He has the right to dislike（有权不喜欢）"
+    ],
+    "correct": 1,
+    "explanation": "Depth（深度）：'我不喜欢 X'和'X 不好'是<strong>两个完全不同的判断</strong>。前者是个人偏好（主观），后者是质量评估（需要客观标准）。用感受代替分析，是典型的回避深度。深度问题要求：能不能用'为什么不好 / 对谁不好 / 不好在哪几个维度'来替代'我不喜欢'？"
+  },
+  {
+    "context": "某新闻评论：'国家应该全面禁止游戏行业，因为游戏让青少年荒废学业。'",
+    "question": "用'Breadth（广度）'评估这个观点，最该补的视角是？",
+    "options": [
+      "GDP / employment / tax（经济视角）",
+      "Other causes of academic decline（其他原因）",
+      "Cultural / artistic value（文化价值）",
+      "All of the above（以上都是）"
+    ],
+    "correct": 3,
+    "explanation": "Breadth（广度）：一个'禁止 X'的提议，至少要看 5 个角度——1) X 的正面贡献（产业 / 文化 / 经济）；2) X 导致问题的其他原因（不只 X 一个原因）；3) 禁止的隐性后果（就业、税收、文化输出）；4) 替代方案（不禁止的话怎么解决）；5) 比例感（X 导致的问题占整体多大）。只看'X 是坏的'就主张'禁止 X'，是广度不足的典型表现。"
+  },
+  {
+    "context": "你在图书馆花 1 小时反驳同学的'奶茶比咖啡健康'，赢了；但你的期末论文还没写。",
+    "question": "用'Significance（重要性）'反思，这件事最准确的判断是？",
+    "options": [
+      "赢了就好",
+      "这个争论本身对长期影响很小；更该用 1 小时推进重要的事",
+      "奶茶和咖啡本来就不一样",
+      "下次要更有效率地赢"
+    ],
+    "correct": 1,
+    "explanation": "Significance（重要性）：批判性思维不只是'反驳得对'，更要问<strong>这件事值不值得我花时间</strong>。一场 1 小时的奶茶 vs 咖啡辩论，对你的人生、关系、长期认知都几乎无影响；而期末论文是 6 个月积累的成果。重要性思维要求：<strong>把时间花在重要的事上，而不是花在能赢的事上</strong>。"
+  },
+  {
+    "context": "室友甲考砸了一门必修课。宿舍讨论时你说：'他就是没认真准备。懒。'",
+    "question": "用'Fairness（公平）'反思，你的判断最缺什么？",
+    "options": [
+      "Evidence（事实证据）",
+      "Empathy（同情心）",
+      "Self-examination（自我审视）",
+      "All of the above（以上都是）"
+    ],
+    "correct": 3,
+    "explanation": "Fairness（公平）：<strong>三步检验</strong>。1) 事实：你确定他'没准备'吗？还是只是假设？2) 同理：他可能有你不知道的处境（家庭、健康、心理）。3) 自我审视：'如果我考砸了，我希望被这样评价吗？'——这是最有力的公平检验。批判性思维不等于冷血——<strong>先求真，再讲公平，最后才下判断</strong>。"
+  }
+];</script>
+<script src="script.js"></script>
+</body>
+</html>
